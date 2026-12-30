@@ -25,9 +25,6 @@
     fbq('init', '1268672902045620');
     fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1268672902045620&ev=PageView&noscript=1"
-    /></noscript>
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,7 +36,7 @@
         }
 
         .main-wrapper {
-            background-image: linear-gradient(rgba(255, 255, 255, 0.262), rgba(255, 255, 255, 0.85)), url('13.png');
+            background-image: linear-gradient(rgba(255, 255, 255, 0.262), rgba(255, 255, 255, 0.85)), url('raytech-fundo.webp');
             background-size: cover;
             background-attachment: fixed;
             min-height: 100vh;
@@ -62,15 +59,12 @@
             border: 2px solid rgba(255, 255, 255, 0.2);
         }
 
-        .social-proof-badge {
-            background: #ffea00;
-            color: #000;
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 900;
+        .brand {
+            color: #ffea00;
             font-size: 0.85rem;
-            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
             text-transform: uppercase;
         }
 
@@ -80,21 +74,88 @@
         .btn-whatsapp {
             display: block;
             background: #25d366;
-            color: white;
-            padding: 20px;
+            color: #07351b;
+            padding: 16px 20px;
             font-size: 1.4rem;
             font-weight: 900;
             text-decoration: none;
             border-radius: 15px;
             margin: 10px 0;
-            transition: 0.3s;
-            animation: pulse 2s infinite;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { transform: scale(1); }
+        .btn-whatsapp:hover { background: #52e486; }
+        .btn-whatsapp:focus-visible { outline: 3px solid #0d47a1; outline-offset: 3px; }
+        .glass-card .btn-whatsapp:focus-visible { outline-color: #ffea00; }
+        .group-note { font-size: 0.85rem; }
+
+        .product-spotlight {
+            margin: 24px 0;
+            padding: 14px;
+            background: #0d47a1;
+            border-radius: 16px;
+            text-align: left;
+        }
+        .product-spotlight h2 {
+            margin-bottom: 4px;
+            color: #ffea00;
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+        .product-spotlight > p {
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            list-style: none;
+        }
+        .product-grid li {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #fff;
+            color: #0d47a1;
+        }
+        .product-grid img { display: block; width: 100%; height: auto; }
+        .product-info {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+        }
+        .product-name {
+            margin-bottom: auto;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .product-original {
+            color: #555;
+            font-size: 0.6875rem;
+        }
+        .product-price {
+            color: #07351b;
+            font-size: 0.9375rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .product-discount {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            padding: 3px 6px;
+            border-radius: 10px;
+            background: #ffea00;
+            color: #0d47a1;
+            font-size: 0.6875rem;
+            font-weight: 900;
+            line-height: 1.2;
         }
 
         .benefits {
@@ -104,11 +165,16 @@
             padding: 20px;
             border-radius: 15px;
         }
-        .benefits li { list-style: none; margin-bottom: 10px; font-size: 0.9rem; display: flex; align-items: center; }
-        .benefits li b {
-        margin-right: 8px; /* Isso empurra o texto para a direita, criando o espaço */
+        .benefits li {
+            list-style: none;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 0.9rem;
         }
-        .benefits li:before { content: '✅'; margin-right: 10px; }
+        .benefits li + li { margin-top: 10px; }
+        .benefits li::before { content: '✅'; }
 
         .logo-header { font-size: 0.75rem; margin-top: 20px; opacity: 0.9; text-transform: uppercase; font-weight: 700; color: #fff; }
         .logo-container {
@@ -129,30 +195,19 @@
             filter: none; /* Remove o filtro branco para voltar as cores reais */
         }
 
-        .testimonials { width: 100%; max-width: 600px; margin-top: 35px; }
-        .testimonial-card {
-            background: white;
-            padding: 18px;
-            border-radius: 15px;
-            margin-bottom: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            display: flex;
-            align-items: center;
-            text-align: left;
-        }
-        .testimonial-card img { width: 45px; height: 45px; border-radius: 50%; margin-right: 15px; border: 2px solid #2196f3; }
-        .testimonial-text b { display: block; color: #1347a1; font-size: 0.85rem; }
-        .testimonial-text p { font-size: 0.8rem; color: #555; line-height: 1.4; }
-
         .faq { width: 100%; max-width: 600px; margin-top: 30px; text-align: left; padding: 0 10px; }
-        .faq h3 { font-size: 1.1rem; margin-bottom: 15px; text-align: center; color: #1347a1; }
+        .faq h2 { font-size: 1.1rem; margin-bottom: 15px; text-align: center; color: #1347a1; }
         .faq-item { margin-bottom: 15px; }
         .faq-item b { font-size: 0.85rem; color: #1347a1; }
         .faq-item p { font-size: 0.8rem; color: #666; }
 
-        footer { margin: 40px 0; font-size: 0.75rem; color: #999; text-align: center; line-height: 1.5; }
+        .faq .btn-whatsapp { text-align: center; margin-top: 22px; }
+
+        footer { margin: 40px 0; font-size: 0.75rem; color: #555; text-align: center; line-height: 1.5; }
+        .footer-instagram { display: inline-flex; align-items: center; min-height: 44px; color: #0d47a1; font-weight: 700; text-underline-offset: 0.15em; }
 
         @media (max-width: 600px) {
+            .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             h1 { font-size: 1.8rem; }
             .btn-whatsapp { font-size: 1.1rem; }
             .glass-card { padding: 30px 15px; }
@@ -160,25 +215,69 @@
     </style>
 </head>
 <body>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1268672902045620&ev=PageView&noscript=1"
+    /></noscript>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
         <div class="glass-card">
-            <div class="social-proof-badge">🎯 +3.400 membros economizando</div>
-            <h1>As Melhores Ofertas no seu WhatsApp!</h1>
-            <p class="subtitle">Garanta cupons de até 80% OFF antes que acabem.</p>
+            <p class="brand">Raytech Promo</p>
+            <h1>Achadinhos e ofertas no WhatsApp</h1>
+            <p class="subtitle">Receba ofertas e cupons da Shopee, do Mercado Livre, da Amazon e de outras lojas.</p>
 
-            <a href="https://chat.whatsapp.com/G1swG9HKGsFGX9CXpdsKYP" class="btn-whatsapp" target="_blank" onclick="fbq('track', 'Lead', {content_name: 'WhatsApp Group Join', content_type: 'group'});">
-                🚀 ENTRAR NO GRUPO AGORA!
-            </a>
+            <a href="https://chat.whatsapp.com/G1swG9HKGsFGX9CXpdsKYP" class="btn-whatsapp" target="_blank" rel="noopener">Entrar no grupo grátis</a>
+            <p class="group-note">Grupo fechado, com mensagens só de ofertas.</p>
+
+            <section class="product-spotlight" aria-labelledby="achadinhos-title">
+                <h2 id="achadinhos-title">Achadinhos em destaque</h2>
+                <p>Imagens, preços e descontos ilustrativos. Veja as ofertas do dia no grupo.</p>
+                <ul class="product-grid">
+                    <li>
+                        <img src="raytech-air-fryer.webp" width="360" height="360" alt="" decoding="async">
+                        <div class="product-info">
+                            <p class="product-name">Air fryer digital</p>
+                            <p class="product-original">De <s>R$&nbsp;499,90</s></p>
+                            <p class="product-price">Por R$&nbsp;289,90</p>
+                            <span class="product-discount">-42%</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="raytech-fone-bluetooth.webp" width="360" height="360" alt="" decoding="async">
+                        <div class="product-info">
+                            <p class="product-name">Fone Bluetooth</p>
+                            <p class="product-original">De <s>R$&nbsp;129,90</s></p>
+                            <p class="product-price">Por R$&nbsp;79,90</p>
+                            <span class="product-discount">-38%</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="raytech-garrafa-termica.webp" width="360" height="360" alt="" decoding="async">
+                        <div class="product-info">
+                            <p class="product-name">Garrafa térmica</p>
+                            <p class="product-original">De <s>R$&nbsp;89,90</s></p>
+                            <p class="product-price">Por R$&nbsp;54,90</p>
+                            <span class="product-discount">-39%</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="raytech-parafusadeira.webp" width="360" height="360" alt="" decoding="async">
+                        <div class="product-info">
+                            <p class="product-name">Parafusadeira sem fio</p>
+                            <p class="product-original">De <s>R$&nbsp;299,90</s></p>
+                            <p class="product-price">Por R$&nbsp;199,90</p>
+                            <span class="product-discount">-33%</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
 
             <ul class="benefits">
-                <li><b>Curadoria Diária:</b> Só os melhores preços reais de hoje.</li>
-                <li><b>Zero Spam:</b> Grupo fechado, apenas ofertas selecionadas.</li>
-                <li><b>Segurança:</b> Links verificados das maiores lojas do Brasil.</li>
-                <li><b>Links com imagem preview:</b> veja o produto sem encher a galeria</li>
+                <li><span><strong>Curadoria diária.</strong> Ofertas selecionadas todos os dias.</span></li>
+                <li><span><strong>Links verificados.</strong> Confira as ofertas nas lojas.</span></li>
+                <li><span><strong>Prévia do produto.</strong> Veja a imagem no WhatsApp sem baixar arquivos.</span></li>
             </ul>
 
-        <p class="logo-header">OFERTAS DAS MELHORES LOJAS:</p>
+            <p class="logo-header">Lojas que aparecem no grupo</p>
             <div class="logo-container">
                 <img src="Shopee_logo.svg.png" alt="Shopee">
                 <img src="mercado livre.jpg" alt="Mercado Livre">
@@ -186,53 +285,39 @@
                 <img src="aliexpress.png" alt="AliExpress">
                 <img src="shein.webp" alt="Shein">
             </div>
-            
-            <small style="opacity: 0.8; font-size: 0.85rem;">⚠️ Poucas vagas restantes para este grupo</small>
-        </div>
-
-        <!-- DEPOIMENTOS -->
-        <div class="testimonials">
-            <div class="testimonial-card">
-                <img src="https://i.pravatar.cc/150?u=22" alt="Membro">
-                <div class="testimonial-text">
-                    <b>Marina S. ⭐⭐⭐⭐⭐</b>
-                    <p>"Comprei minha AirFryer com 40% de desconto pelo link daqui. Valeu muito a pena!"</p>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <img src="https://i.pravatar.cc/150?u=05" alt="Membro">
-                <div class="testimonial-text">
-                    <b>Ramon M. ⭐⭐⭐⭐⭐</b>
-                    <p>"Adoro que o grupo é direto ao ponto, sem conversas. Só as ofertas e cupons."</p>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <img src="https://i.pravatar.cc/150?u=11" alt="Membro">
-                <div class="testimonial-text">
-                    <b>Juliana L. ⭐⭐⭐⭐⭐</b>
-                    <p>"Economizei mais de R$ 200 este mês com os cupons da Shopee e Amazon."</p>
-                </div>
-            </div>
         </div>
 
         <!-- FAQ -->
         <div class="faq">
-            <h3>Dúvidas Frequentes</h3>
+            <h2>Dúvidas frequentes</h2>
             <div class="faq-item">
                 <b>É pago para participar?</b>
                 <p>Não! O grupo é 100% gratuito e focado em ajudar você a economizar.</p>
             </div>
             <div class="faq-item">
                 <b>Vou receber muita mensagem?</b>
-                <p>Não. Enviamos apenas o "filé" das ofertas, geralmente as melhores do dia.</p>
+                <p>O grupo é fechado e as mensagens são dedicadas às ofertas selecionadas do dia.</p>
             </div>
+            <a href="https://chat.whatsapp.com/G1swG9HKGsFGX9CXpdsKYP" class="btn-whatsapp" target="_blank" rel="noopener">Entrar no grupo grátis</a>
         </div>
 
         <footer>
+            <p><a class="footer-instagram" href="https://www.instagram.com/ofertas.raytech.ia.br/" target="_blank" rel="noopener">Siga a Raytech no Instagram</a></p>
             Raytech Promo Ofertas Hoje &copy; 2026<br>
             Todos os direitos reservados.
         </footer>
-    </div>
+    </main>
 
+    <script>
+        document.querySelectorAll('.btn-whatsapp').forEach(function (link, index) {
+            link.addEventListener('click', function () {
+                if (typeof window.fbq === 'function') {
+                    window.fbq('trackCustom', 'WhatsAppGroupClick', {
+                        placement: index === 0 ? 'hero' : 'faq'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>

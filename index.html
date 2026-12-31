@@ -16,6 +16,8 @@
     
     <!-- Meta Pixel Code -->
     <script>
+    // Preview deployments must not pollute the production Pixel.
+    if (window.location.hostname === 'ofertas.raytech.ia.br') {
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -26,6 +28,7 @@
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1268672902045620');
     fbq('track', 'PageView');
+    }
     </script>
     
     <style>
@@ -217,11 +220,7 @@
     </style>
 </head>
 <body>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1268672902045620&ev=PageView&noscript=1"
-    /></noscript>
-
-    <main class="main-wrapper">
+<main class="main-wrapper">
         <div class="glass-card">
             <p class="brand">Raytech Promo</p>
             <h1>Economize com o Ofertas de Hoje</h1>

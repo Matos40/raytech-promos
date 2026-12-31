@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/instagram-bio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/instagram-stories",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/instagram-anuncio",
+      "destination": "/index.html"
+    }
+  ]
+}
